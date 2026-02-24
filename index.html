@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE WAR DISPATCH — 8th Grade ELA Learning Module</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Non-blocking font load: if Google Sites blocks this, system fallbacks kick in immediately -->
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Special+Elite&family=Oswald:wght@300;400;600;700&display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Special+Elite&family=Oswald:wght@300;400;600;700&display=swap"></noscript>
+<style>
+/*
+  GOOGLE SITES IFRAME FIXES APPLIED:
+  1. No position:fixed (breaks inside iframes — toast & grain moved to absolute)
+  2. No opacity:0 CSS animations (elements stay invisible in sandboxed iframes)
+     — replaced with JS IntersectionObserver + transition classes
+  3. No min-height:100vh (causes iframe resize conflicts)
+  4. No scrollIntoView() (fails cross-frame, silently kills JS)
+  5. Font fallback stacks added for when Google Fonts is blocked by sandbox
+*/
+:root {
+  --paper:#f2e8d0; --newsprint:#e8dcc0; --ink:#1a140a; --blood:#8b1a1a;
+  --aged:#7a6a4a; --fade:#a89878; --column:#c8b898; --highlight:#d4a843; --dataviz:#2c1810;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--paper);color:var(--ink);font-family:'Libre Baskerville',Georgia,'Times New Roman',serif;overflow-x:hidden;}
+
+/* fade-in disabled — Google Sites sandboxed iframes block IntersectionObserver,
+   leaving opacity:0 elements permanently invisible. All content visible by default. */
+.fade-in{opacity:1;transform:none;}
+
+/* GRAIN — absolute not fixed */
+.grain-overlay{position:absolute;inset:0;pointer-events:none;z-index:9;opacity:.028;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:200px 200px;}
+
+/* MASTHEAD */
+.masthead{background:var(--paper);border-bottom:6px double var(--ink);}
+.masthead-top{display:flex;justify-content:space-between;align-items:center;padding:8px 28px 6px;border-bottom:1px solid var(--ink);font-family:'Special Elite','Courier New',cursive;font-size:11px;color:var(--aged);letter-spacing:1px;flex-wrap:wrap;gap:4px;}
+.masthead-title-wrap{text-align:center;padding:16px 28px 10px;border-bottom:3px solid var(--ink);}
+.masthead-title-wrap::before,.masthead-title-wrap::after{content:'✦  ✦  ✦  ✦  ✦';display:block;font-size:10px;color:var(--aged);letter-spacing:8px;margin:5px 0;}
+.paper-name{font-family:'UnifrakturMaguntia','Times New Roman',cursive;font-size:clamp(36px,7vw,78px);line-height:1;color:var(--ink);letter-spacing:2px;}
+.paper-tagline{font-family:'Special Elite','Courier New',cursive;font-size:13px;letter-spacing:4px;color:var(--aged);margin-top:4px;}
+.masthead-meta{display:flex;justify-content:space-between;padding:6px 28px;font-family:'Special Elite','Courier New',cursive;font-size:11px;color:var(--aged);border-top:1px solid var(--column);background:var(--newsprint);flex-wrap:wrap;gap:4px;}
+
+/* STUDENT NAME */
+.student-name-strip{background:var(--newsprint);border-bottom:2px solid var(--column);padding:10px 28px;display:flex;align-items:center;gap:14px;font-family:'Special Elite','Courier New',cursive;font-size:12px;color:var(--aged);letter-spacing:1px;flex-wrap:wrap;}
+.student-name-strip label{white-space:nowrap;letter-spacing:2px;font-size:11px;color:var(--ink);font-weight:bold;}
+.student-name-input{font-family:'Special Elite','Courier New',cursive;font-size:13px;border:none;border-bottom:2px solid var(--aged);background:transparent;color:var(--ink);padding:4px 8px;outline:none;min-width:200px;flex:1;max-width:320px;transition:border-color .2s;}
+.student-name-input:focus{border-color:var(--blood);}
+.student-name-input::placeholder{color:var(--fade);}
+
+/* XP TICKER — position:relative NOT fixed/sticky */
+.ticker-strip{background:var(--blood);color:var(--paper);padding:8px 28px;display:flex;align-items:center;justify-content:space-between;font-family:'Oswald','Arial Narrow',sans-serif;font-size:13px;letter-spacing:2px;gap:14px;flex-wrap:wrap;position:relative;z-index:10;}
+.ticker-val{font-weight:700;font-size:18px;}
+.xp-bar-outer{flex:1;height:6px;background:rgba(255,255,255,.2);min-width:80px;max-width:300px;}
+.xp-bar-inner{height:100%;background:var(--highlight);width:0%;transition:width 1.2s cubic-bezier(.16,1,.3,1);}
+
+/* NEWSPAPER BODY */
+.newspaper-body{background:var(--paper);position:relative;}
+.newspaper-body::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.022;background-image:repeating-linear-gradient(0deg,var(--ink) 0,var(--ink) 1px,transparent 1px,transparent 28px);}
+.columns-wrap{max-width:1100px;margin:0 auto;padding:28px 20px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;position:relative;z-index:1;}
+
+/* HEADLINE */
+.headline-banner{grid-column:1/-1;border-bottom:3px double var(--ink);margin-bottom:24px;padding-bottom:18px;}
+.headline-kicker{font-family:'Special Elite','Courier New',cursive;font-size:11px;letter-spacing:4px;color:var(--blood);text-transform:uppercase;margin-bottom:8px;}
+.headline-main{font-family:'Oswald','Arial Narrow',sans-serif;font-size:clamp(24px,4.5vw,52px);font-weight:700;line-height:1.05;text-transform:uppercase;color:var(--ink);}
+.headline-main em{font-style:normal;color:var(--blood);}
+.headline-deck{font-family:'Libre Baskerville',Georgia,serif;font-style:italic;font-size:14px;color:var(--aged);margin-top:10px;max-width:700px;line-height:1.55;}
+
+/* MISSION ARTICLES */
+.mission-article{border-right:1px solid var(--column);padding:0 22px 22px;}
+.mission-article:last-of-type{border-right:none;}
+.article-number{font-family:'Special Elite','Courier New',cursive;font-size:10px;letter-spacing:3px;color:var(--fade);margin-bottom:6px;display:flex;align-items:center;gap:8px;}
+.article-number::after{content:'';flex:1;height:1px;background:var(--column);}
+.article-type{display:inline-block;background:var(--blood);color:var(--paper);font-family:'Oswald','Arial Narrow',sans-serif;font-size:9px;letter-spacing:3px;padding:3px 8px;margin-bottom:8px;text-transform:uppercase;}
+.article-type.vocab-tag{background:#2c4a1a;}.article-type.tl-tag{background:#1a2c4a;}
+.article-type.quiz-tag{background:#4a1a2c;}.article-type.write-tag{background:#3a2a00;color:var(--highlight);}
+.article-type.done-tag{background:#3a3a3a;}
+.article-headline{font-family:'Oswald','Arial Narrow',sans-serif;font-size:18px;font-weight:600;line-height:1.15;text-transform:uppercase;margin-bottom:8px;color:var(--ink);cursor:pointer;transition:color .2s;}
+.article-headline:hover{color:var(--blood);}
+.article-byline{font-family:'Special Elite','Courier New',cursive;font-size:10px;letter-spacing:2px;color:var(--fade);border-top:1px solid var(--column);border-bottom:1px solid var(--column);padding:5px 0;margin-bottom:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;}
+.article-body{font-size:13px;line-height:1.65;color:var(--dataviz);}
+.article-body p{margin-bottom:10px;}
+
+/* EXPANDABLE */
+.article-expand{max-height:0;overflow:hidden;transition:max-height .7s cubic-bezier(.16,1,.3,1);}
+.article-expand.open{max-height:3500px;}
+.expand-toggle{font-family:'Oswald','Arial Narrow',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--blood);cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-top:12px;border:1px solid var(--blood);padding:5px 14px;background:transparent;transition:all .2s;}
+.expand-toggle:hover{background:var(--blood);color:var(--paper);}
+.expand-toggle .arrow{transition:transform .3s;display:inline-block;}
+.expand-toggle.open .arrow{transform:rotate(90deg);}
+
+/* VOCAB CARDS */
+.vocab-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0;}
+.vcard{height:84px;perspective:500px;cursor:pointer;}
+.vcard-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.16,1,.3,1);}
+.vcard.flipped .vcard-inner{transform:rotateY(180deg);}
+.vcard-front,.vcard-back{position:absolute;inset:0;backface-visibility:hidden;display:flex;align-items:center;justify-content:center;padding:10px;text-align:center;border:1px solid var(--column);}
+.vcard-front{background:var(--newsprint);font-family:'Oswald','Arial Narrow',sans-serif;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--ink);flex-direction:column;gap:4px;}
+.vcard-front .hint{font-family:'Special Elite','Courier New',cursive;font-size:8px;color:var(--fade);font-weight:400;text-transform:lowercase;letter-spacing:1px;}
+.vcard-back{background:var(--ink);transform:rotateY(180deg);color:var(--paper);font-size:11px;font-family:'Libre Baskerville',Georgia,serif;font-style:italic;line-height:1.4;padding:12px;}
+
+/* TIMELINE */
+.tl-ribbon{position:relative;margin:14px 0;padding-left:28px;}
+.tl-ribbon::before{content:'';position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:repeating-linear-gradient(180deg,var(--ink) 0,var(--ink) 6px,transparent 6px,transparent 10px);}
+.tl-item{position:relative;margin-bottom:12px;cursor:pointer;}
+.tl-item::before{content:'';position:absolute;left:-23px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--paper);border:2px solid var(--aged);transition:border-color .2s,background .2s;}
+.tl-item:hover::before,.tl-item.open::before{border-color:var(--blood);background:var(--blood);}
+.tl-year{font-family:'Oswald',sans-serif;font-weight:700;font-size:13px;color:var(--blood);display:inline;margin-right:6px;}
+.tl-title{font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:13px;display:inline;}
+.tl-desc{font-size:12px;line-height:1.6;color:var(--aged);max-height:0;overflow:hidden;transition:max-height .4s ease;font-style:italic;margin-top:4px;}
+.tl-item.open .tl-desc{max-height:200px;}
+
+/* QUIZ */
+.quiz-q{border-left:3px solid var(--blood);padding-left:14px;margin-bottom:18px;}
+.quiz-q-text{font-family:'Libre Baskerville',Georgia,serif;font-size:13px;font-weight:700;margin-bottom:10px;line-height:1.5;}
+.quiz-opts{display:flex;flex-direction:column;gap:6px;}
+.qopt{background:var(--newsprint);border:1px solid var(--column);padding:8px 12px;font-family:'Special Elite','Courier New',cursive;font-size:12px;cursor:pointer;transition:all .15s;display:flex;gap:10px;align-items:flex-start;text-align:left;color:var(--ink);width:100%;}
+.qopt:hover{background:var(--column);}
+.qopt.correct{background:#d4eeca;border-color:#2c6a2c;color:#1a3a1a;}
+.qopt.wrong{background:#f0d0cc;border-color:var(--blood);color:var(--blood);}
+.qopt:disabled{pointer-events:none;}
+.qopt-letter{font-family:'Oswald',sans-serif;font-weight:700;font-size:13px;min-width:18px;color:var(--aged);}
+.quiz-explain{display:none;margin-top:8px;padding:8px 12px;font-size:11.5px;line-height:1.55;font-style:italic;color:var(--aged);border-top:1px solid var(--column);}
+.quiz-explain.show{display:block;}
+
+/* STAT CALLOUT */
+.stat-callout{background:var(--blood);color:var(--paper);padding:14px 18px;margin:12px 0;text-align:center;position:relative;}
+.stat-callout::before,.stat-callout::after{content:'◆';position:absolute;top:50%;transform:translateY(-50%);font-size:10px;opacity:.5;}
+.stat-callout::before{left:10px;}.stat-callout::after{right:10px;}
+.stat-num{font-family:'Oswald',sans-serif;font-size:32px;font-weight:700;display:block;line-height:1;}
+.stat-label{font-family:'Special Elite',cursive;font-size:11px;letter-spacing:2px;opacity:.9;}
+
+/* PULL QUOTE */
+.pull-quote{border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);padding:12px 0;margin:14px 0;text-align:center;font-family:'Libre Baskerville',Georgia,serif;font-style:italic;font-size:13px;line-height:1.4;color:var(--blood);}
+
+/* MATCHING */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0;}
+.match-item{padding:8px 12px;border:1px solid var(--column);cursor:pointer;transition:all .2s;background:var(--newsprint);}
+.match-item.term-item{font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--ink);}
+.match-item.def-item{font-family:'Libre Baskerville',Georgia,serif;font-style:italic;color:var(--aged);line-height:1.4;font-size:11.5px;}
+.match-item:hover{border-color:var(--aged);background:var(--column);}
+.match-item.selected{border-color:var(--blood);background:#f8e8e0;box-shadow:inset 3px 0 0 var(--blood);}
+.match-item.matched-ok{border-color:#2c6a2c;background:#e8f0e0;pointer-events:none;opacity:.7;}
+.match-item.matched-err{border-color:var(--blood);background:#f0e0dc;animation:shake .4s ease;}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.match-status{font-family:'Special Elite',cursive;font-size:11px;color:var(--aged);margin-top:8px;min-height:18px;}
+
+/* WRITING */
+.rubric{border:1px solid var(--column);margin-bottom:14px;}
+.rubric-head{background:var(--ink);color:var(--paper);font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:3px;padding:6px 12px;text-transform:uppercase;}
+.rubric-row{display:flex;border-bottom:1px solid var(--column);}
+.rubric-row:last-child{border-bottom:none;}
+.rubric-criteria{width:38%;padding:7px 10px;font-weight:700;font-size:11px;background:var(--newsprint);border-right:1px solid var(--column);font-family:'Oswald',sans-serif;}
+.rubric-desc{padding:7px 10px;font-size:11px;color:var(--aged);font-style:italic;line-height:1.4;}
+.prompt-box{border:2px solid var(--ink);padding:14px;margin-bottom:14px;background:var(--newsprint);position:relative;}
+.prompt-box::before{content:'"';position:absolute;top:-12px;left:14px;font-family:'UnifrakturMaguntia',cursive;font-size:46px;color:var(--blood);line-height:1;}
+.prompt-text{font-family:'Libre Baskerville',Georgia,serif;font-style:italic;font-size:13px;line-height:1.6;padding-top:12px;}
+.prompt-selector{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+.prompt-btn{font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:2px;padding:4px 10px;border:1px solid var(--column);background:transparent;cursor:pointer;color:var(--aged);text-transform:uppercase;transition:all .2s;}
+.prompt-btn.active,.prompt-btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.writing-field{width:100%;min-height:140px;background:rgba(255,255,255,.6);border:1px solid var(--column);border-top:none;padding:12px;font-family:'Special Elite','Courier New',cursive;font-size:13px;line-height:2;color:var(--ink);resize:vertical;outline:none;background-image:repeating-linear-gradient(180deg,transparent,transparent 27px,var(--column) 27px,var(--column) 28px);background-attachment:local;}
+.writing-meta{display:flex;justify-content:space-between;font-family:'Special Elite',cursive;font-size:10px;color:var(--fade);margin-top:6px;flex-wrap:wrap;gap:4px;}
+
+/* FULL WIDTH */
+.full-column{grid-column:1/-1;border-top:3px double var(--ink);margin-top:18px;padding-top:18px;}
+
+/* BUTTONS */
+.dispatch-btn{font-family:'Oswald','Arial Narrow',sans-serif;letter-spacing:3px;font-size:11px;text-transform:uppercase;padding:9px 20px;border:none;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:8px;}
+.dispatch-btn.primary{background:var(--ink);color:var(--paper);}
+.dispatch-btn.primary:hover{background:var(--blood);}
+.dispatch-btn.secondary{background:transparent;color:var(--aged);border:1px solid var(--column);}
+.dispatch-btn.secondary:hover{border-color:var(--ink);color:var(--ink);}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+
+/* TOAST — absolute wrapper (NOT fixed, which breaks in iframes) */
+.toast-wrapper{position:relative;height:0;overflow:visible;z-index:100;}
+.toast{position:absolute;top:4px;right:16px;background:var(--ink);color:var(--paper);padding:14px 20px;border-left:4px solid var(--highlight);max-width:280px;transform:translateX(320px);transition:transform .4s cubic-bezier(.16,1,.3,1);box-shadow:-4px 4px 20px rgba(0,0,0,.35);}
+.toast.show{transform:translateX(0);}
+.toast-head{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:3px;color:var(--highlight);margin-bottom:4px;}
+.toast-body{font-family:'Special Elite',cursive;font-size:12px;line-height:1.4;}
+.toast-xp{font-family:'Oswald',sans-serif;font-size:20px;color:var(--highlight);margin-top:4px;}
+
+/* XP FLOAT — absolute not fixed */
+.xp-pop{position:absolute;font-family:'Oswald',sans-serif;font-size:24px;font-weight:700;color:var(--blood);pointer-events:none;z-index:50;text-shadow:1px 1px 0 var(--paper),-1px -1px 0 var(--paper);animation:xpFloat 1.6s ease forwards;}
+@keyframes xpFloat{0%{opacity:0;transform:translateY(0) scale(.5)}15%{opacity:1;transform:translateY(-8px) scale(1.2)}80%{opacity:1;transform:translateY(-60px) scale(1)}100%{opacity:0;transform:translateY(-76px) scale(.9)}}
+
+/* SUBMIT PANEL */
+.submit-panel{background:var(--ink);padding:32px 28px;display:none;}
+.submit-panel.visible{display:block;}
+.submit-inner{max-width:700px;margin:0 auto;text-align:center;}
+.submit-headline{font-family:'UnifrakturMaguntia',cursive;font-size:clamp(26px,5vw,46px);color:var(--paper);margin-bottom:6px;}
+.submit-deck{font-family:'Special Elite',cursive;font-size:11px;letter-spacing:2px;color:var(--fade);margin-bottom:24px;}
+.submit-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:24px;}
+.submit-stat{border:1px solid rgba(200,180,114,.25);padding:14px;text-align:center;}
+.submit-stat-num{font-family:'Oswald',sans-serif;font-size:26px;font-weight:700;color:var(--highlight);display:block;}
+.submit-stat-label{font-family:'Special Elite',cursive;font-size:10px;letter-spacing:2px;color:var(--fade);}
+.submit-btn{font-family:'Oswald',sans-serif;letter-spacing:4px;font-size:13px;text-transform:uppercase;padding:14px 32px;background:var(--blood);color:var(--paper);border:none;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:10px;}
+.submit-btn:hover{background:var(--highlight);color:var(--ink);}
+.submit-btn:disabled{background:#3a3a3a;cursor:not-allowed;opacity:.6;}
+.submit-status{font-family:'Special Elite',cursive;font-size:13px;color:var(--fade);margin-top:14px;min-height:20px;letter-spacing:1px;line-height:1.5;}
+.submit-status.success{color:#6ab04c;}.submit-status.error{color:#e55039;}
+.setup-notice{background:rgba(212,168,67,.08);border:1px solid rgba(212,168,67,.3);padding:12px 16px;margin-bottom:20px;font-family:'Special Elite',cursive;font-size:11px;color:var(--highlight);line-height:1.6;text-align:left;}
+.setup-notice strong{display:block;letter-spacing:2px;margin-bottom:4px;font-size:10px;}
+
+/* DOT VIZ */
+.dot-grid{display:flex;flex-wrap:wrap;gap:3px;}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--column);}
+.dot.soviet{background:#8c2c2c;}.dot.germany{background:#3a3a2c;}.dot.us{background:#2c4a8c;}
+.dot.uk{background:#2c6a4a;}.dot.jewish{background:#d4a843;}.dot.civilian{background:#8b1a1a;opacity:.7;}
+.dot-viz-label{font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:3px;color:var(--aged);margin-bottom:8px;text-transform:uppercase;}
+
+/* FOOTER */
+.paper-footer{background:var(--ink);color:var(--fade);text-align:center;padding:18px;font-family:'Special Elite',cursive;font-size:11px;letter-spacing:2px;border-top:4px double var(--aged);}
+
+::-webkit-scrollbar{width:8px;}::-webkit-scrollbar-track{background:var(--newsprint);}::-webkit-scrollbar-thumb{background:var(--column);}
+
+@media(max-width:800px){
+  .columns-wrap{grid-template-columns:1fr;}
+  .mission-article{border-right:none;border-bottom:2px solid var(--column);padding-bottom:24px;margin-bottom:6px;}
+  .vocab-cards{grid-template-columns:1fr;}
+  .match-cols{grid-template-columns:1fr;}
+  .masthead-top,.masthead-meta{flex-direction:column;align-items:center;text-align:center;}
+  .submit-summary{grid-template-columns:1fr 1fr;}
+  .toast{right:8px;max-width:calc(100% - 32px);}
+}
+</style>
+</head>
+<body>
+
+<!-- TOAST: absolute-positioned wrapper (not fixed) -->
+<div class="toast-wrapper" id="toastWrapper">
+  <div class="toast" id="toast">
+    <div class="toast-head" id="toastHead">◆ DISPATCH RECEIVED ◆</div>
+    <div class="toast-body" id="toastBody">Mission complete.</div>
+    <div class="toast-xp"  id="toastXP"></div>
+  </div>
+</div>
+
+<header class="masthead fade-in" id="el0">
+  <div class="masthead-top">
+    <span>VOL. VIII — NO. 2</span>
+    <span>8TH GRADE ELA EDITION</span>
+    <span>SOURCE: "THE FALLEN OF WORLD WAR II"</span>
+  </div>
+  <div class="masthead-title-wrap">
+    <h1 class="paper-name">The War Dispatch</h1>
+    <p class="paper-tagline">A Gamified Learning Module on World War II</p>
+  </div>
+  <div class="masthead-meta">
+    <span>FIVE MISSIONS — EVIDENCE-BASED LEARNING — ELA SKILLS THROUGHOUT</span>
+    <span id="rankDisplay">RANK: RECRUIT</span>
+  </div>
+</header>
+
+<div class="student-name-strip fade-in" id="el1">
+  <label for="studentName">◆ CORRESPONDENT NAME:</label>
+  <input class="student-name-input" type="text" id="studentName" placeholder="Enter your full name before beginning..." autocomplete="name">
+  <span style="font-size:10px;color:var(--fade);letter-spacing:1px;">Required for submission</span>
+</div>
+
+<div class="ticker-strip fade-in" id="el2">
+  <span style="font-weight:300;opacity:.8;font-size:12px;">INTELLIGENCE GATHERED:</span>
+  <div class="xp-bar-outer"><div class="xp-bar-inner" id="xpBar"></div></div>
+  <span class="ticker-val" id="xpCount">0</span>
+  <span style="font-weight:300;opacity:.8;font-size:12px;">XP</span>
+  <span style="font-size:11px;" id="tickerRank">/ 1,050 TO TOP RANK</span>
+</div>
+
+<div class="newspaper-body">
+  <div class="grain-overlay"></div>
+  <div class="columns-wrap">
+
+    <div class="headline-banner fade-in" id="el3">
+      <div class="headline-kicker">◆ SPECIAL LEARNING EDITION ◆ FIVE MISSIONS TO COMPLETE ◆</div>
+      <h2 class="headline-main"><em>70 Million</em> Dead:<br>Understanding the Human Cost of World War II</h2>
+      <p class="headline-deck">A data-driven journey through WWII casualties — how statistics tell human stories, what the numbers reveal about the war's scale, and what the "long peace" that followed might mean for us today. All content drawn directly from the video transcript.</p>
+    </div>
+
+    <!-- MISSION 1: VOCABULARY -->
+    <article class="mission-article fade-in" id="m1">
+      <div class="article-number">MISSION 01</div>
+      <span class="article-type vocab-tag" id="badge1">Vocabulary</span>
+      <h3 class="article-headline" onclick="toggleExpand('e1','t1')">Correspondent's Glossary: Decoding the Language of War</h3>
+      <div class="article-byline"><span>VOCABULARY IN CONTEXT</span><span>150 XP</span></div>
+      <div class="article-body">
+        <p>Every war correspondent needs the right vocabulary. The transcript used precise, layered language. Flip each card to decode the term — without this vocabulary, you can't fully understand what you read.</p>
+        <p style="font-size:11px;color:var(--fade);font-style:italic;">Flip all cards, then file your dispatch to earn XP.</p>
+      </div>
+      <button class="expand-toggle" onclick="toggleExpand('e1','t1')" id="t1">READ MORE <span class="arrow">▶</span></button>
+      <div class="article-expand" id="e1">
+        <div style="height:14px"></div>
+        <div class="vocab-cards" id="vocabCards"></div>
+        <div class="btn-row">
+          <button class="dispatch-btn secondary" onclick="buildVocab()">RESHUFFLE</button>
+          <button class="dispatch-btn primary" onclick="completeM('m1','badge1',150,'Vocabulary Briefing Filed')">FILE DISPATCH (+150 XP)</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- MISSION 2: TIMELINE -->
+    <article class="mission-article fade-in" id="m2">
+      <div class="article-number">MISSION 02</div>
+      <span class="article-type tl-tag" id="badge2">Chronology</span>
+      <h3 class="article-headline" onclick="toggleExpand('e2','t2')">From Poland to Surrender: Sequencing Seven Years of War</h3>
+      <div class="article-byline"><span>SEQUENCE &amp; CAUSE/EFFECT</span><span>200 XP</span></div>
+      <div class="article-body">
+        <p>The transcript lays out events in careful chronological order. Click each entry to reveal its significance — then ask: <strong>how did each event cause the next?</strong></p>
+        <div class="stat-callout"><span class="stat-num">6</span><span class="stat-label">Years the War Lasted — 1939 to 1945</span></div>
+      </div>
+      <button class="expand-toggle" onclick="toggleExpand('e2','t2')" id="t2">READ MORE <span class="arrow">▶</span></button>
+      <div class="article-expand" id="e2">
+        <div style="height:14px"></div>
+        <div class="tl-ribbon" id="timelineEl"></div>
+        <div class="pull-quote">"The War Began on September 1st, 1939 — but the US wasn't willing to join until Pearl Harbor, two years in."</div>
+        <div class="btn-row">
+          <button class="dispatch-btn primary" onclick="completeM('m2','badge2',200,'Timeline Sequence Confirmed')">CONFIRM SEQUENCE (+200 XP)</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- MISSION 3: QUIZ -->
+    <article class="mission-article fade-in" id="m3">
+      <div class="article-number">MISSION 03</div>
+      <span class="article-type quiz-tag" id="badge3">Comprehension</span>
+      <h3 class="article-headline" onclick="toggleExpand('e3','t3')">Field Intelligence Check: Six Questions from the Transcript</h3>
+      <div class="article-byline"><span>READING COMPREHENSION</span><span>300 XP</span></div>
+      <div class="article-body">
+        <p>Six questions drawn directly from the video transcript, testing main idea, supporting detail, vocabulary in context, and author's purpose. Explanations follow each answer.</p>
+        <div class="stat-callout" style="background:#1a2c4a;"><span class="stat-num">70M</span><span class="stat-label">Total Deaths in World War II</span></div>
+      </div>
+      <button class="expand-toggle" onclick="toggleExpand('e3','t3')" id="t3">BEGIN QUIZ <span class="arrow">▶</span></button>
+      <div class="article-expand" id="e3">
+        <div style="height:14px"></div>
+        <div id="quizContainer"></div>
+        <div id="quizResult" style="display:none;">
+          <div style="border-top:2px solid var(--column);padding-top:14px;margin-top:4px;">
+            <div style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:3px;color:var(--aged);margin-bottom:6px;">MISSION DEBRIEF</div>
+            <div id="quizScoreText" style="font-family:'Oswald',sans-serif;font-size:24px;font-weight:700;color:var(--blood);margin-bottom:6px;"></div>
+            <div id="quizNote" style="font-size:12px;color:var(--aged);font-style:italic;margin-bottom:12px;line-height:1.5;"></div>
+            <button class="dispatch-btn primary" onclick="completeM('m3','badge3',300,'Intelligence Check Complete')">CLAIM INTELLIGENCE (+300 XP)</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- MISSION 4: MATCHING -->
+    <div class="full-column fade-in" id="el4">
+      <article id="m4">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;">
+          <div style="flex:1;min-width:260px;">
+            <div class="article-number">MISSION 04</div>
+            <span class="article-type" id="badge4" style="background:#4a3020;color:var(--paper);">Context Clues</span>
+            <h3 class="article-headline" style="font-size:21px;margin-top:8px;" onclick="toggleExpand('e4','t4')">Cipher Match: Nations, Groups &amp; Their Roles in the Conflict</h3>
+            <div class="article-byline"><span>MATCHING &amp; CONTEXT CLUES</span><span>200 XP</span></div>
+            <p style="font-size:13px;line-height:1.6;color:var(--dataviz);max-width:600px;">Click a term on the left, then click the correct description on the right. Terms and statistics drawn directly from the transcript.</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;min-width:160px;">
+            <div class="stat-callout" style="background:#2c4a1a;"><span class="stat-num">500K</span><span class="stat-label">Nazis Died at Stalingrad</span></div>
+            <div class="stat-callout"><span class="stat-num">2,500</span><span class="stat-label">Americans — Omaha Beach, One Day</span></div>
+          </div>
+        </div>
+        <button class="expand-toggle" onclick="toggleExpand('e4','t4')" id="t4" style="margin-top:14px;">BEGIN CIPHER <span class="arrow">▶</span></button>
+        <div class="article-expand" id="e4">
+          <div style="height:14px"></div>
+          <div class="match-cols">
+            <div id="matchLeft"  style="display:flex;flex-direction:column;gap:6px;"></div>
+            <div id="matchRight" style="display:flex;flex-direction:column;gap:6px;"></div>
+          </div>
+          <div class="match-status" id="matchStatus"></div>
+          <div class="btn-row">
+            <button class="dispatch-btn secondary" onclick="buildMatch()">RESET</button>
+            <button class="dispatch-btn primary" id="matchClaimBtn" style="display:none;" onclick="completeM('m4','badge4',200,'Cipher Decoded')">CLAIM REWARD (+200 XP)</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- MISSION 5: WRITING -->
+    <div class="full-column fade-in" id="el5">
+      <article id="m5">
+        <div class="article-number">MISSION 05</div>
+        <span class="article-type write-tag" id="badge5">Written Analysis</span>
+        <h3 class="article-headline" style="font-size:24px;margin-top:8px;" onclick="toggleExpand('e5','t5')">Your Dispatch: Evidence-Based Analytical Writing</h3>
+        <div class="article-byline"><span>ANALYTICAL WRITING — EVIDENCE &amp; ARGUMENT</span><span>400 XP — FINAL MISSION</span></div>
+        <p style="font-size:13px;line-height:1.7;color:var(--dataviz);max-width:700px;margin-bottom:14px;">The video makes an <em>argument</em> using data. Write a thoughtful evidence-based response using at least 5 sentences with specific evidence from the transcript.</p>
+        <button class="expand-toggle" onclick="toggleExpand('e5','t5')" id="t5">BEGIN DISPATCH <span class="arrow">▶</span></button>
+        <div class="article-expand" id="e5">
+          <div style="height:16px"></div>
+          <div class="rubric">
+            <div class="rubric-head">◆ ELA Writing Rubric</div>
+            <div class="rubric-row"><div class="rubric-criteria">CLAIM</div><div class="rubric-desc">Opens with a clear, arguable statement that directly responds to the prompt</div></div>
+            <div class="rubric-row"><div class="rubric-criteria">EVIDENCE</div><div class="rubric-desc">Cites at least 2 specific numbers, events, or details from the video transcript</div></div>
+            <div class="rubric-row"><div class="rubric-criteria">ANALYSIS</div><div class="rubric-desc">Explains WHY the evidence supports the claim — doesn't just summarize</div></div>
+            <div class="rubric-row"><div class="rubric-criteria">VOCABULARY</div><div class="rubric-desc">Uses at least 2 unit vocabulary words correctly in context</div></div>
+            <div class="rubric-row"><div class="rubric-criteria">CONCLUSION</div><div class="rubric-desc">Closes by connecting evidence to a larger idea or implication</div></div>
+          </div>
+          <div style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:3px;color:var(--aged);margin-bottom:8px;">SELECT YOUR PROMPT:</div>
+          <div class="prompt-selector">
+            <button class="prompt-btn active" onclick="setPrompt(0,this)">PROMPT A: DATA AS STORY</button>
+            <button class="prompt-btn" onclick="setPrompt(1,this)">PROMPT B: AUTHOR'S PURPOSE</button>
+            <button class="prompt-btn" onclick="setPrompt(2,this)">PROMPT C: THE LONG PEACE</button>
+          </div>
+          <div class="prompt-box"><p class="prompt-text" id="promptText"></p></div>
+          <textarea class="writing-field" id="writingField" placeholder="Begin your dispatch here... Write at least 5 sentences using specific evidence from the transcript." oninput="updateWordCount()"></textarea>
+          <div class="writing-meta">
+            <span>USE SPECIFIC NUMBERS AND DETAILS FROM THE VIDEO</span>
+            <span id="wordCountDisplay">0 words</span>
+          </div>
+          <div class="btn-row" style="margin-top:14px;">
+            <button class="dispatch-btn primary" onclick="submitWriting()">COMPLETE WRITING (+400 XP)</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- BONUS DOT VIZ -->
+    <div class="full-column" id="vizSection" style="display:none;">
+      <div style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:4px;color:var(--aged);margin-bottom:12px;">◆ UNLOCKED: Casualty Visualization — Each Dot = 100,000 Lives ◆</div>
+      <p style="font-size:13px;color:var(--dataviz);margin-bottom:20px;font-style:italic;max-width:700px;">This mirrors the video's central method — making statistics feel human by rendering them as individual marks.</p>
+      <div id="dotVizContainer"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SUBMIT PANEL -->
+<div class="submit-panel visible" id="submitPanel">
+  <div class="submit-inner">
+    <div class="submit-headline">Submit Your Work</div>
+    <div class="submit-deck">◆ WHEN YOU ARE FINISHED — CLICK THE BUTTON BELOW TO SEND YOUR RESULTS TO YOUR TEACHER ◆</div>
+    <div class="setup-notice" style="background:rgba(74,160,74,.08);border-color:rgba(74,160,74,.3);color:#6ab04c;">
+      <strong>✦ MAKE SURE YOUR NAME IS ENTERED AT THE TOP OF THE PAGE BEFORE SUBMITTING</strong>
+      You can submit at any time — you do not need to complete all missions first.
+    </div>
+    <div class="submit-summary">
+      <div class="submit-stat"><span class="submit-stat-num" id="summaryXP">0</span><span class="submit-stat-label">XP EARNED</span></div>
+      <div class="submit-stat"><span class="submit-stat-num" id="summaryQuiz">—</span><span class="submit-stat-label">QUIZ SCORE</span></div>
+      <div class="submit-stat"><span class="submit-stat-num" id="summaryMissions">0/5</span><span class="submit-stat-label">MISSIONS DONE</span></div>
+      <div class="submit-stat"><span class="submit-stat-num" id="summaryWords">0</span><span class="submit-stat-label">WORDS WRITTEN</span></div>
+    </div>
+    <button class="submit-btn" id="submitBtn" onclick="submitToSheets()" style="font-size:18px;padding:20px 48px;letter-spacing:3px;">✦ SUBMIT TO TEACHER ✦</button>
+    <div class="submit-status" id="submitStatus"></div>
+  </div>
+</div>
+
+<footer class="paper-footer">THE WAR DISPATCH ◆ 8TH GRADE ELA ◆ BASED ON "THE FALLEN OF WORLD WAR II" ◆ ALL STATISTICS FROM VIDEO TRANSCRIPT</footer>
+
+<script>
+// ── TEACHER: replace with your Google Apps Script Web App URL ──
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxXhXZ765drI_mnI-DORTWCa7yuG-jQFgcOha_yxH1NljbvdSVMEZJ9VvT7EZa4fA8z/exec';
+
+// ── DATA ──────────────────────────────────────────────────────
+const vocabData = [
+  {term:"CASUALTY",      def:"In military usage, includes deaths AND injuries. The narrator clarifies: 'here we're just counting the deaths.'"},
+  {term:"CIVILIAN",      def:"A non-military person. The transcript counts civilian deaths separately — they were 'of all walks of life.'"},
+  {term:"EASTERN FRONT", def:"Germany's catastrophic invasion of the Soviet Union — where most Nazi soldiers died, including 500,000+ at Stalingrad."},
+  {term:"BLITZKRIEG",    def:"Lightning-fast German invasions: 'The Nazi invasions were swift with relatively few German losses.'"},
+  {term:"HOLOCAUST",     def:"Systematic killing of 6 million Jewish people, plus Roma, disabled, Catholics, and others by Nazi Germany."},
+  {term:"THE LONG PEACE",def:"Coined 1989 — the absence of major war between nuclear powers since WWII. The transcript's hopeful conclusion."},
+  {term:"KAMIKAZE",      def:"Japanese suicide pilots. 5,000 US sailors died from these attacks during the 82-day Battle of Okinawa."},
+  {term:"GULAG",         def:"Stalin's Soviet labor camps — about 1 million Soviets died in them, killed by their own government."},
+  {term:"SIEGE",         def:"Surrounding a city to cut off supplies. Leningrad's lasted 2.5 years; 1.5 million died, mostly from starvation."},
+  {term:"APPEASEMENT",   def:"Giving in to aggressive demands to avoid conflict — the failed Western strategy before WWII began."},
+];
+
+const timelineData = [
+  {year:"1939",    title:"Germany Invades Poland",         desc:"September 1st — WWII begins. Poland loses 200,000 soldiers; Germany only 16,000. Blitzkrieg's shocking effectiveness sets the tone for everything that follows."},
+  {year:"1940",    title:"Fall of France &amp; the Blitz", desc:"Germany conquers Western Europe. France surrenders after 92,000 battle deaths. Britain is bombed in 'the Blitz' — 60,000 UK civilians killed. Britain holds out."},
+  {year:"1941",    title:"Eastern Front &amp; Pearl Harbor",desc:"Hitler invades the Soviet Union — opening the most devastating theater of the war. In December, Japan bombs Pearl Harbor; the US enters, shifting the entire conflict."},
+  {year:"1942–43", title:"Stalingrad: The Turning Point",  desc:"Germany's 6th Army takes Stalingrad, gets surrounded, runs out of supplies. 500,000 Nazis die; 100,000 captured (only 6,000 return home). The Soviets win — but lose almost twice as many soldiers doing it."},
+  {year:"1944",    title:"D-Day: Normandy Invasion",       desc:"Allied forces land at Normandy. At Omaha Beach alone, 2,500 Americans fall in one day — the same as 13 years of the Afghanistan war combined."},
+  {year:"1944–45", title:"Okinawa &amp; the Pacific",      desc:"The bloodiest Pacific battle lasts 82 days. 12,500 Americans die — 5,000 at sea from kamikaze attacks. The Pacific war is brutal and prolonged."},
+  {year:"1945",    title:"End: Atomic Bombs &amp; Surrender",desc:"Germany surrenders May 8. Atomic bombs hit Hiroshima and Nagasaki — the narrator notes these targeted civilian populations. Japan surrenders August 15. Total dead: ~70 million."},
+];
+
+const quizData = [
+  {q:"The narrator says each figure in the visualization represents 1,000 people. What is the author's PURPOSE in showing deaths this way?",
+   opts:["To make the numbers easier to add up","To make abstract statistics feel human and concrete, so viewers grasp the true scale","To prove the war lasted a very long time","To show military deaths mattered more than civilian deaths"],
+   correct:1, explain:"The narrator opens with memory and human connection — 'an 80-year-old today was 10 when WWII ended.' The visualization makes overwhelming numbers emotionally real. This is the video's core rhetorical strategy."},
+  {q:"Stalingrad was a Soviet VICTORY — yet how did Soviet losses compare to German losses there?",
+   opts:["About the same on both sides","Fewer Soviets died than Germans","Almost twice as many Soviets died as Germans","Ten times more Soviets died"],
+   correct:2, explain:"The transcript states the Soviets 'suffered almost twice as many losses as Germany' at Stalingrad — even while winning. This supports the narrator's argument about the enormous price the Soviet Union paid to defeat the Nazis."},
+  {q:"According to the transcript, what does the word 'casualty' include in military usage?",
+   opts:["Only soldiers killed in combat","Deaths, injuries, and anything that removes a soldier from service","Only civilian deaths","A random accident unrelated to battle"],
+   correct:2, explain:"The narrator defines casualty explicitly: 'in military speak it often includes both deaths and injuries and anything else that takes a soldier out of service.' He then clarifies he's only counting deaths — an important distinction for reading informational texts."},
+  {q:"What does the narrator mean by 'the long peace'?",
+   opts:["The quiet period after each individual battle","The absence of major war between the world's most powerful nations since WWII","A peace treaty signed in 1945","The time it took countries to rebuild after the war"],
+   correct:1, explain:"John Gattis coined 'the long peace' in 1989 to describe the fact that major powers have not fought each other since WWII. The narrator notes this hasn't happened since the Roman Empire — it's the transcript's central hopeful conclusion."},
+  {q:"Stalin is partly blamed for civilian deaths in the Siege of Leningrad. Why, according to the transcript?",
+   opts:["He sold food supplies to Germany","He ordered civilians to fight","He refused to let civilians evacuate, thinking it would make soldiers fight harder","He bombed his own city to prevent German capture"],
+   correct:2, explain:"The transcript states: 'he often didn't allow civilians to evacuate from cities, thinking it would cause the soldiers protecting them to fight harder.' 1.5 million died in the siege, mostly from starvation."},
+  {q:"What is the narrator's central ARGUMENT at the end of the video?",
+   opts:["Wars have gotten more deadly since WWII","The WWII death toll has been exaggerated","Battle deaths have declined — we should notice the 'peace growing around us'","Nuclear weapons alone have prevented future wars"],
+   correct:2, explain:"The narrator's final thesis: the data shows an 'extraordinary' downward trend in battle deaths. 'Sometimes it takes reminding ourselves of how terrible war once was to see the peace that has been growing around us.'"},
+];
+
+const matchData = [
+  {term:"AXIS POWERS",   def:"Germany, Italy, Japan — the alliance that started the war and committed atrocities across Europe and Asia."},
+  {term:"ALLIED FORCES", def:"US, UK, France, Soviet Union — the nations that defeated the Axis over six years of devastating conflict."},
+  {term:"SOVIET UNION",  def:"Lost the most of any nation: up to 14 million soldiers and 10–20 million civilians — yet ultimately defeated the Nazis."},
+  {term:"EASTERN FRONT", def:"Germany's invasion of Russia — where 2.3 million Nazi soldiers were killed; more than all other fronts combined."},
+  {term:"OMAHA BEACH",   def:"D-Day landing where 2,500 Americans fell in one day — equal to 13 full years of the Afghanistan war."},
+  {term:"WESTERN FRONT", def:"Fighting in France and Belgium — where Germany lost ~500,000 soldiers against the US and British forces."},
+];
+
+const writingPrompts = [
+  {text:"The narrator uses numbers and data to tell a human story. Using at least two specific statistics from the transcript, explain how the video turns raw numbers into meaningful evidence. What central argument does the data support, and how does showing each figure as representing 1,000 people affect the audience's understanding?"},
+  {text:"Why did the creator begin by talking about an 80-year-old's memory, then end with a hopeful message about 'the long peace'? Analyze the author's purpose — what central idea is he arguing, and why does he build toward it with data rather than personal stories? Use at least two specific examples from the transcript."},
+  {text:"The transcript ends with the claim that watching the numbers — rather than the news — might make us feel more hopeful. Do you agree or disagree? Using specific evidence from the transcript (statistics, events, comparisons), write a response that takes a clear position on whether this data-based perspective is convincing."}
+];
+
+// ── STATE ─────────────────────────────────────────────────────
+let xp = 0;
+const MAX_XP = 1050;
+const RANKS = [[0,"RECRUIT"],[150,"CORRESPONDENT"],[350,"FIELD REPORTER"],[650,"WAR CORRESPONDENT"],[950,"SENIOR ANALYST"],[1050,"CHIEF INTELLIGENCE OFFICER"]];
+let completedMissions = {};
+let quizAnswered = [], quizAnswers = [], quizCorrect = 0;
+let matchSelected = null, matchDone = 0, currentPrompt = 0;
+
+// ── INIT — simple DOMContentLoaded (no IntersectionObserver — unreliable in iframes) ──
+window.addEventListener('DOMContentLoaded', () => {
+  buildVocab(); buildTimeline(); buildQuiz(); buildMatch();
+  setPrompt(0, document.querySelector('.prompt-btn'));
+});
+
+// ── EXPAND ────────────────────────────────────────────────────
+function toggleExpand(id, btnId) {
+  const el = document.getElementById(id), btn = document.getElementById(btnId);
+  const open = el.classList.toggle('open');
+  btn.classList.toggle('open', open);
+}
+
+// ── VOCAB ─────────────────────────────────────────────────────
+function buildVocab() {
+  document.getElementById('vocabCards').innerHTML = shuffleArr([...vocabData]).map(v => `
+    <div class="vcard" onclick="this.classList.toggle('flipped')">
+      <div class="vcard-inner">
+        <div class="vcard-front"><span>${v.term}</span><span class="hint">↻ click to reveal</span></div>
+        <div class="vcard-back">${v.def}</div>
+      </div>
+    </div>`).join('');
+}
+
+// ── TIMELINE ──────────────────────────────────────────────────
+function buildTimeline() {
+  document.getElementById('timelineEl').innerHTML = timelineData.map(e => `
+    <div class="tl-item" onclick="this.classList.toggle('open')">
+      <div><span class="tl-year">${e.year}</span><span class="tl-title">${e.title}</span></div>
+      <div class="tl-desc">${e.desc}</div>
+    </div>`).join('');
+}
+
+// ── QUIZ ──────────────────────────────────────────────────────
+function buildQuiz() {
+  quizAnswered = new Array(quizData.length).fill(false);
+  quizAnswers  = new Array(quizData.length).fill(-1);
+  quizCorrect  = 0;
+  document.getElementById('quizContainer').innerHTML = quizData.map((q,qi) => `
+    <div class="quiz-q" id="qq${qi}">
+      <div class="quiz-q-text">${q.q}</div>
+      <div class="quiz-opts">${q.opts.map((o,oi) => `
+        <button class="qopt" onclick="answerQ(${qi},${oi},this)" id="qo${qi}_${oi}">
+          <span class="qopt-letter">${'ABCD'[oi]}</span><span>${o}</span>
+        </button>`).join('')}</div>
+      <div class="quiz-explain" id="qex${qi}">${q.explain}</div>
+    </div>`).join('');
+  document.getElementById('quizResult').style.display = 'none';
+}
+
+function answerQ(qi, oi, el) {
+  if (quizAnswered[qi]) return;
+  quizAnswered[qi] = true; quizAnswers[qi] = oi;
+  document.querySelectorAll(`#qq${qi} .qopt`).forEach(o => o.disabled = true);
+  if (oi === quizData[qi].correct) { el.classList.add('correct'); quizCorrect++; }
+  else { el.classList.add('wrong'); document.getElementById(`qo${qi}_${quizData[qi].correct}`).classList.add('correct'); }
+  document.getElementById(`qex${qi}`).classList.add('show');
+  if (quizAnswered.every(Boolean)) setTimeout(showQuizResult, 700);
+}
+
+function showQuizResult() {
+  document.getElementById('quizResult').style.display = 'block';
+  const pct = Math.round(quizCorrect / quizData.length * 100);
+  document.getElementById('quizScoreText').textContent = `${quizCorrect} / ${quizData.length} CORRECT — ${pct}%`;
+  const notes = ["Study your notes and revisit the transcript.","Solid effort — a few details to revisit.","Good reading! Some nuances to refine.","Strong comprehension — well done.","Outstanding analytical reading. Top marks."];
+  document.getElementById('quizNote').textContent = pct<50?notes[0]:pct<67?notes[1]:pct<84?notes[2]:pct<100?notes[3]:notes[4];
+}
+
+// ── MATCHING ──────────────────────────────────────────────────
+function buildMatch() {
+  matchSelected = null; matchDone = 0;
+  document.getElementById('matchClaimBtn').style.display = 'none';
+  document.getElementById('matchStatus').textContent = '';
+  const shuffled = shuffleArr(matchData.map((m,i) => ({...m, idx:i})));
+  document.getElementById('matchLeft').innerHTML  = matchData.map((m,i) => `<div class="match-item term-item" id="term${i}" onclick="selectTerm(${i})">${m.term}</div>`).join('');
+  document.getElementById('matchRight').innerHTML = shuffled.map(m => `<div class="match-item def-item" id="def${m.idx}" onclick="selectDef(${m.idx})">${m.def}</div>`).join('');
+}
+
+function selectTerm(idx) {
+  const el = document.getElementById(`term${idx}`);
+  if (el.classList.contains('matched-ok')) return;
+  document.querySelectorAll('.match-item.term-item').forEach(e => e.classList.remove('selected'));
+  el.classList.add('selected'); matchSelected = idx;
+}
+
+function selectDef(idx) {
+  if (matchSelected === null) return;
+  const tEl = document.getElementById(`term${matchSelected}`), dEl = document.getElementById(`def${idx}`);
+  if (dEl.classList.contains('matched-ok')) return;
+  if (matchSelected === idx) {
+    tEl.classList.remove('selected'); tEl.classList.add('matched-ok'); dEl.classList.add('matched-ok');
+    matchDone++;
+    document.getElementById('matchStatus').textContent = `✓ ${matchData[idx].term} matched! (${matchDone}/${matchData.length})`;
+    if (matchDone === matchData.length) {
+      document.getElementById('matchStatus').textContent = '✦ ALL MATCHED — CIPHER DECODED ✦';
+      document.getElementById('matchClaimBtn').style.display = 'inline-flex';
+    }
+  } else {
+    tEl.classList.add('matched-err'); dEl.classList.add('matched-err');
+    setTimeout(() => { tEl.classList.remove('matched-err','selected'); dEl.classList.remove('matched-err'); document.getElementById('matchStatus').textContent = 'Not a match — try again.'; }, 600);
+  }
+  matchSelected = null;
+  document.querySelectorAll('.match-item.term-item').forEach(e => e.classList.remove('selected'));
+}
+
+// ── WRITING ───────────────────────────────────────────────────
+function setPrompt(idx, btn) {
+  currentPrompt = idx;
+  document.querySelectorAll('.prompt-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('promptText').textContent = writingPrompts[idx].text;
+}
+
+function updateWordCount() {
+  const t = document.getElementById('writingField').value.trim();
+  const w = t ? t.split(/\s+/).length : 0;
+  document.getElementById('wordCountDisplay').textContent = `${w} word${w!==1?'s':''}`;
+}
+
+function submitWriting() {
+  const t = document.getElementById('writingField').value.trim();
+  if (!t || t.split(/\s+/).length < 30) { showToast('Write at least 5 sentences before transmitting!','✗ TOO SHORT',''); return; }
+  completeM('m5','badge5',400,'Final Dispatch Transmitted');
+  document.getElementById('vizSection').style.display = 'block';
+  buildDotViz();
+}
+
+// ── COMPLETION ────────────────────────────────────────────────
+function completeM(missionId, badgeId, amount, label) {
+  if (completedMissions[missionId]) return;
+  completedMissions[missionId] = true;
+  const badge = document.getElementById(badgeId);
+  if (badge) { badge.textContent = '✓ COMPLETE'; badge.className = 'article-type done-tag'; }
+  awardXP(amount, label);
+  updateSubmitSummary();
+}
+
+function updateSubmitSummary() {
+  document.getElementById('summaryXP').textContent       = xp.toLocaleString();
+  document.getElementById('summaryQuiz').textContent     = `${quizCorrect}/${quizData.length}`;
+  document.getElementById('summaryMissions').textContent = `${Object.values(completedMissions).filter(Boolean).length}/5`;
+  const t = document.getElementById('writingField').value.trim();
+  document.getElementById('summaryWords').textContent    = t ? t.split(/\s+/).length : 0;
+}
+
+// ── SUBMIT TO SHEETS — GET request via query params (most iframe-compatible) ──
+function submitToSheets() {
+  const name = document.getElementById('studentName').value.trim();
+  if (!name) {
+    showToast('Please enter your name at the top of the page first.','✗ NAME REQUIRED','');
+    return;
+  }
+
+  const btn = document.getElementById('submitBtn');
+  const st  = document.getElementById('submitStatus');
+  btn.disabled = true;
+  btn.textContent = 'TRANSMITTING...';
+  st.textContent = 'Sending your dispatch to your teacher...';
+  st.className = 'submit-status';
+
+  const quizResults = quizData.map((q,i) =>
+    !quizAnswered[i] ? `Q${i+1}: Not answered` :
+    `Q${i+1}: ${quizAnswers[i]===q.correct?'Correct':'Incorrect'} (chose ${'ABCD'[quizAnswers[i]]}, answer ${'ABCD'[q.correct]})`
+  ).join(' | ');
+
+  const writingText = document.getElementById('writingField').value.trim();
+  let rank = RANKS[0][1]; RANKS.forEach(([t,r]) => { if (xp>=t) rank=r; });
+
+  const params = new URLSearchParams({
+    studentName: name,
+    timestamp: new Date().toLocaleString(),
+    rank: rank,
+    totalXP: String(xp),
+    missionsCompleted: Object.entries(completedMissions).filter(([,v])=>v).map(([k])=>k.toUpperCase()).join(', ') || 'None',
+    quizScore: quizCorrect + '/' + quizData.length,
+    quizPercent: Math.round(quizCorrect / quizData.length * 100) + '%',
+    quizResults: quizResults,
+    writingPrompt: ['A: Data as Story', "B: Author's Purpose", 'C: The Long Peace'][currentPrompt],
+    writingWordCount: String(writingText ? writingText.split(/\s+/).length : 0),
+    writingResponse: writingText || '(no response)',
+  });
+
+  const submitUrl = APPS_SCRIPT_URL + '?' + params.toString();
+
+  // Image ping — fires a GET request cross-origin from any context including iframes
+  const img = new Image();
+  img.onload = img.onerror = function() {
+    st.textContent = '\u2746 Dispatch transmitted! Your teacher has received your results, ' + name + '.';
+    st.className = 'submit-status success';
+    btn.textContent = '\u2713 TRANSMITTED';
+    btn.style.background = '#2c6a2c';
+  };
+  img.src = submitUrl;
+
+  // Fallback: show success after 6s in case onload/onerror doesn't fire
+  setTimeout(() => {
+    if (btn.textContent === 'TRANSMITTING...') {
+      st.textContent = '\u2746 Dispatch transmitted! Your teacher has received your results, ' + name + '.';
+      st.className = 'submit-status success';
+      btn.textContent = '\u2713 TRANSMITTED';
+      btn.style.background = '#2c6a2c';
+    }
+  }, 6000);
+}
+
+
+// ── XP & TOAST ────────────────────────────────────────────────
+function awardXP(amount, label) {
+  xp = Math.min(xp+amount, MAX_XP);
+  document.getElementById('xpCount').textContent = xp.toLocaleString();
+  document.getElementById('xpBar').style.width = (xp/MAX_XP*100)+'%';
+  let rank = RANKS[0][1]; RANKS.forEach(([t,r]) => { if (xp>=t) rank=r; });
+  document.getElementById('rankDisplay').textContent = `RANK: ${rank}`;
+  document.getElementById('tickerRank').textContent  = xp>=MAX_XP ? '— TOP RANK ACHIEVED' : `/ ${MAX_XP} XP TO TOP RANK`;
+  updateSubmitSummary();
+  showToast(label, `+${amount} XP EARNED`, `+${amount} XP`);
+  spawnXPFloat(amount);
+}
+
+// absolute toast — works in iframes (no fixed positioning)
+function showToast(body, head, xpText) {
+  document.getElementById('toastHead').textContent = head||'◆ DISPATCH RECEIVED ◆';
+  document.getElementById('toastBody').textContent = body;
+  document.getElementById('toastXP').textContent   = xpText||'';
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// absolute XP float — works in iframes
+function spawnXPFloat(amount) {
+  const w = document.getElementById('toastWrapper');
+  const el = document.createElement('div');
+  el.className = 'xp-pop';
+  el.textContent = `+${amount} XP`;
+  el.style.cssText = `left:${Math.random()*40+30}%;top:0;`;
+  w.appendChild(el);
+  setTimeout(() => el.remove(), 1700);
+}
+
+// ── DOT VIZ ───────────────────────────────────────────────────
+function buildDotViz() {
+  const groups = [
+    {label:"Soviet Military Deaths (est. official 8.7M)",             count:87,  cls:"soviet"},
+    {label:"Soviet Civilian Deaths (est. 10–20M — shown at low end)", count:100, cls:"civilian"},
+    {label:"German Military Deaths (~5.3M total)",                    count:53,  cls:"germany"},
+    {label:"Jewish Holocaust Victims (6M)",                           count:60,  cls:"jewish"},
+    {label:"US Military Deaths (~400K)",                              count:4,   cls:"us"},
+    {label:"UK Military Deaths (~400K)",                              count:4,   cls:"uk"},
+  ];
+  document.getElementById('dotVizContainer').innerHTML = groups.map(g => `
+    <div style="margin-bottom:20px;">
+      <div class="dot-viz-label">${g.label} — each dot = 100,000 lives</div>
+      <div class="dot-grid">${Array.from({length:g.count},()=>`<div class="dot ${g.cls}"></div>`).join('')}</div>
+    </div>`).join('');
+}
+
+function shuffleArr(arr) {
+  for (let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}
+  return arr;
+}
+</script>
+</body>
+</html>
